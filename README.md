@@ -68,3 +68,4 @@ If the application cannot connect to the configured MongoDB (remote or local), i
 
 ## ⚠️ Disclaimer
 **VITALIS is an awareness tool ONLY.** It does not provide medical diagnoses. Always consult a qualified healthcare professional for medical advice and screening.
+"# VITALIS-AI-Cancer-Risk-System" 
