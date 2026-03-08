@@ -1,0 +1,202 @@
+{
+    "users": [
+        {
+            "username": "lasya",
+            "password": "scrypt:32768:8:1$taTM4818AeIzK3xD$59c667e8c72127504c61738ede82bd2a318d4c1e2cef9f0d7e2363cdcad353d09c1eec621bb40a006f88c5fd4b3acd051d0221e241a357ec8dd4929a652edd7a",
+            "role": "user",
+            "created_at": "2026-02-12T20:31:21.002393"
+        },
+        {
+            "username": "lasya123",
+            "password": "scrypt:32768:8:1$PRgRG1MnU6wB8HJB$9407fdeeb920228cbb83cd0f032924f7b1566466229f26b3af7a9db425dbe3bb0f81d8d0987648f52727699bbe82aa4724197e6e26bb6cc51e38d69d35926d28",
+            "role": "user",
+            "created_at": "2026-02-12T20:31:37.756849"
+        },
+        {
+            "username": "chikki",
+            "password": "scrypt:32768:8:1$j80PNO3wjeWezOR2$ebd55465f2b4b476ae2dc71aff45e8b76a517fa7cf2f115b4c70b36a9478736ce1d432d9a807f9ca7b399aa2c82da9a0aabd9f6e10914b4e04f0e0d599e34522",
+            "role": "user",
+            "created_at": "2026-02-12T20:32:10.740443"
+        },
+        {
+            "username": "newuser",
+            "password": "scrypt:32768:8:1$zafQ90ZDgUfbXWXO$b104118e5439b7a66780b18153f74aa3726101fb9da49bbcabc491040515433238eb0ba4162478116e1e16fbae6c37775437a26c8d84e0fb2c42b6529b99273c",
+            "role": "user",
+            "created_at": "2026-02-12T20:35:57.591573"
+        },
+        {
+            "username": "nani",
+            "password": "scrypt:32768:8:1$HIO3lyh8boMqMuHV$3239f0d01039b000db49540379264f36cb610b89ca6869ac016d4cd0aaf54ee135a4bcfb93fc7528b48e1171f939fceba7f3aa047ae7960a76184d6e97c60730",
+            "role": "user",
+            "created_at": "2026-02-12T21:35:05.853239"
+        },
+        {
+            "username": "swagath",
+            "password": "scrypt:32768:8:1$O3vwTOGqrPR3VH6H$f54f25b1f3f3e745fda4be3ee48b864d7897fefd92fee749c41afac0c3fc73fdbbee88f428d1da27bb497840786844edf723498e60fe96819b44ff4031ea40c6",
+            "role": "user",
+            "created_at": "2026-02-13T14:36:33.879638"
+        },
+        {
+            "username": "Rama Krishna Reddy",
+            "password": "scrypt:32768:8:1$8E0lh7FQDzPsks3I$ba4286ccdd299a2d641c42ab37d9482197615655ee829cd43822cd49281276bf9d4f33797594c7cee38ef923b5f988fda83c2af44d1cc689177429e7fae776a6",
+            "role": "user",
+            "created_at": "2026-03-08T14:37:19.531914"
+        }
+    ],
+    "assessments": [
+        {
+            "username": "nani",
+            "date": "2026-02-12T21:36:23.636274",
+            "input": {
+                "age": "20",
+                "gender": "Female",
+                "smoking_years": "10",
+                "alcohol_freq": "Daily",
+                "activity": "Sedentary",
+                "diet": "Unhealthy",
+                "sleep": "5",
+                "stress": "High",
+                "pollution": "High",
+                "chemical": "Yes"
+            },
+            "prediction": {
+                "cancer_type": "Oral Cancer",
+                "risk_level": "Medium",
+                "probability": 0.39
+            },
+            "alert": false
+        },
+        {
+            "username": "nani",
+            "date": "2026-02-12T21:53:25.515640",
+            "input": {
+                "age": "20",
+                "gender": "Male",
+                "smoking_years": "20",
+                "alcohol_freq": "Daily",
+                "activity": "Sedentary",
+                "diet": "Unhealthy",
+                "sleep": "6",
+                "stress": "High",
+                "pollution": "High",
+                "chemical": "Yes"
+            },
+            "prediction": {
+                "cancer_type": "Lung Cancer",
+                "risk_level": "Medium",
+                "probability": 0.5
+            },
+            "alert": false
+        },
+        {
+            "username": "nani",
+            "date": "2026-02-12T21:53:31.444785",
+            "input": {
+                "age": "20",
+                "gender": "Male",
+                "smoking_years": "20",
+                "alcohol_freq": "Daily",
+                "activity": "Sedentary",
+                "diet": "Unhealthy",
+                "sleep": "6",
+                "stress": "High",
+                "pollution": "High",
+                "chemical": "Yes"
+            },
+            "prediction": {
+                "cancer_type": "Lung Cancer",
+                "risk_level": "Medium",
+                "probability": 0.5
+            },
+            "alert": false
+        },
+        {
+            "username": "nani",
+            "date": "2026-02-12T21:53:35.024774",
+            "input": {
+                "age": "20",
+                "gender": "Male",
+                "smoking_years": "20",
+                "alcohol_freq": "Daily",
+                "activity": "Sedentary",
+                "diet": "Unhealthy",
+                "sleep": "6",
+                "stress": "High",
+                "pollution": "High",
+                "chemical": "Yes"
+            },
+            "prediction": {
+                "cancer_type": "Lung Cancer",
+                "risk_level": "Medium",
+                "probability": 0.5
+            },
+            "alert": false
+        },
+        {
+            "username": "nani",
+            "date": "2026-02-13T13:36:30.723720",
+            "input": {
+                "age": "20",
+                "gender": "Female",
+                "smoking_years": "10",
+                "alcohol_freq": "Daily",
+                "activity": "Sedentary",
+                "diet": "Unhealthy",
+                "sleep": "7",
+                "stress": "High",
+                "pollution": "High",
+                "chemical": "Yes"
+            },
+            "prediction": {
+                "cancer_type": "Oral Cancer",
+                "risk_level": "Medium",
+                "probability": 0.43
+            },
+            "alert": false
+        },
+        {
+            "username": "nani",
+            "date": "2026-02-13T14:34:49.923120",
+            "input": {
+                "age": "20",
+                "gender": "Female",
+                "smoking_years": "20",
+                "alcohol_freq": "Daily",
+                "activity": "Sedentary",
+                "diet": "Unhealthy",
+                "sleep": "7",
+                "stress": "High",
+                "pollution": "High",
+                "chemical": "Yes"
+            },
+            "prediction": {
+                "cancer_type": "Lung Cancer",
+                "risk_level": "Low",
+                "probability": 0.35
+            },
+            "alert": false
+        },
+        {
+            "username": "Rama Krishna Reddy",
+            "date": "2026-03-08T14:38:30.513794",
+            "input": {
+                "age": "45",
+                "gender": "Male",
+                "smoking_years": "0",
+                "alcohol_freq": "Occasional",
+                "activity": "Moderate",
+                "diet": "Healthy",
+                "sleep": "8",
+                "stress": "High",
+                "pollution": "Low",
+                "chemical": "No"
+            },
+            "prediction": {
+                "cancer_type": "No High Risk",
+                "risk_level": "Low",
+                "probability": 0.98
+            },
+            "alert": false
+        }
+    ]
+}

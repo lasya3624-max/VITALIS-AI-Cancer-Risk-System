@@ -1,0 +1,245 @@
+:root {
+    --primary: #008080;
+    /* Teal */
+    --secondary: #20B2AA;
+    /* Light Sea Green */
+    --accent: #FF7F50;
+    /* Coral */
+    --dark: #2F4F4F;
+    /* Dark Slate Gray */
+    --light: #F0F8FF;
+    /* Alice Blue */
+    --white: #FFFFFF;
+    --danger: #DC143C;
+    --warning: #FFD700;
+    --success: #32CD32;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans_serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--white);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--light) 0%, #e0f2f1 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    color: #555;
+}
+
+/* Form Container */
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0, 128, 128, 0.1);
+}
+
+/* Dashboard Cards */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid var(--primary);
+}
+
+.risk-high {
+    border-color: var(--danger);
+}
+
+.risk-medium {
+    border-color: var(--warning);
+}
+
+.risk-low {
+    border-color: var(--success);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #555;
+    font-size: 1rem;
+}
+
+.card .value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+/* Disclaimer */
+.disclaimer {
+    margin-top: 3rem;
+    padding: 1rem;
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--white);
+    margin-top: auto;
+    color: #777;
+}
+
+/* Risk Alert Component */
+.risk-alert {
+    padding: 2rem;
+    border-radius: 10px;
+    border-left: 10px solid;
+    /* color set by modifier */
+    margin-bottom: 2rem;
+}
+
+.risk-alert h2 {
+    margin-top: 0;
+    /* Color set by modifier */
+}
+
+/* High Risk */
+.risk-alert.risk-high {
+    background-color: rgba(220, 20, 60, 0.13);
+    /* #DC143C22 */
+    border-color: var(--danger);
+}
+
+.risk-alert.risk-high h2 {
+    color: var(--danger);
+}
+
+/* Medium Risk */
+.risk-alert.risk-medium {
+    background-color: rgba(255, 215, 0, 0.13);
+    /* #FFD70022 */
+    border-color: var(--warning);
+}
+
+.risk-alert.risk-medium h2 {
+    color: var(--warning);
+    /* Gold can be hard to read on light bg, but matches original design */
+}
+
+/* Low Risk */
+.risk-alert.risk-low {
+    background-color: rgba(50, 205, 50, 0.13);
+    /* #32CD3222 */
+    border-color: var(--success);
+}
+
+.risk-alert.risk-low h2 {
+    color: var(--success);
+}

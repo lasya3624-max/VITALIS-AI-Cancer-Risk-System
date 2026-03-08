@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>Know Your Health. Own Your Future.</h1>
+    <p>VITALIS is an AI-driven preventive awareness system that analyzes your lifestyle to estimate long-term health
+        risks.</p>
+
+    <div style="margin-top: 2rem;">
+        <a href="/assess" class="btn-primary" style="font-size: 1.2rem; padding: 15px 40px;">Check My Risk Now</a>
+    </div>
+
+    <div class="dashboard-grid" style="max-width: 900px; margin-top: 4rem; text-align: left;">
+        <div class="card" style="border-left-color: var(--primary);">
+            <h3><i class="fas fa-search-plus"></i> Lifestyle Analysis</h3>
+            <p>We analyze smoking, diet, and exposure patterns.</p>
+        </div>
+        <div class="card" style="border-left-color: var(--primary);">
+            <h3><i class="fas fa-brain"></i> AI Prediction</h3>
+            <p>Machine Learning estimates probability based on scientific data.</p>
+        </div>
+        <div class="card" style="border-left-color: var(--primary);">
+            <h3><i class="fas fa-user-shield"></i> Privacy First</h3>
+            <p>Your data is processed anonymously for awareness only.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

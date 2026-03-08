@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .row-alert {
+        background-color: #ffe6e6;
+    }
+
+    .row-normal {
+        background-color: white;
+    }
+</style>
+<div style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+    <h1 style="color: var(--primary); display: flex; align-items: center; justify-content: space-between;">
+        <span><i class="fas fa-user-shield"></i> Admin Dashboard</span>
+    </h1>
+    <p style="color: #777; margin-bottom: 2rem;">Real-time monitoring of user assessments and risk alerts.</p>
+
+    <div style="background: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead style="background-color: var(--primary); color: white;">
+                <tr>
+                    <th style="padding: 15px; text-align: left;">Timestamp</th>
+                    <th style="padding: 15px; text-align: left;">Username</th>
+                    <th style="padding: 15px; text-align: left;">Age / Gender</th>
+                    <th style="padding: 15px; text-align: left;">Risk Level</th>
+                    <th style="padding: 15px; text-align: left;">Suspected Type</th>
+                    <th style="padding: 15px; text-align: left;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in assessments %}
+                <tr class="{% if item.get('alert') %}row-alert{% else %}row-normal{% endif %}"
+                    style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 15px;">
+                        {# Check if date exists and is a datetime object #}
+                        {% if item.get('date') %}
+                        {% if item.date.strftime is defined %}
+                        {{ item.date.strftime('%Y-%m-%d %H:%M') }}
+                        {% else %}
+                        {# It might be a string already #}
+                        {{ item.date }}
+                        {% endif %}
+                        {% else %}
+                        <span style="color:#ccc;">N/A</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 15px; font-weight: bold;">{{ item.get('username', 'Unknown') }}</td>
+                    <td style="padding: 15px;">
+                        {{ item.get('input', {}).get('age', '?') }} /
+                        {{ item.get('input', {}).get('gender', '?') }}
+                    </td>
+                    <td style="padding: 15px;">
+                        {% set risk = item.get('prediction', {}).get('risk_level', 'Low') %}
+                        {% if risk == 'High' %}
+                        <span
+                            style="background: var(--danger); color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">HIGH</span>
+                        {% elif risk == 'Medium' %}
+                        <span
+                            style="background: var(--warning); color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; text-shadow: 0 0 2px #555;">MEDIUM</span>
+                        {% else %}
+                        <span
+                            style="background: var(--success); color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">LOW</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 15px;">{{ item.get('prediction', {}).get('cancer_type', 'None') }}</td>
+                    <td style="padding: 15px;">
+                        {% if item.get('alert') %}
+                        <span style="color: var(--danger); font-weight: bold;"><i
+                                class="fas fa-exclamation-triangle"></i> ALERT</span>
+                        {% else %}
+                        <span style="color: #999;">Normal</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="padding: 2.5rem; text-align: center; color: #777;">
+                        No assessments recorded yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 style="text-align: center; color: var(--primary); margin-bottom: 2rem;">Health & Lifestyle Questionnaire</h2>
+
+    <form action="/predict" method="POST">
+        <!-- Personal Info -->
+        <h4 style="border-bottom: 2px solid #eee; padding-bottom: 10px;">Basic Information</h4>
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="age" min="18" max="100" required>
+        </div>
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <!-- Lifestyle -->
+        <h4 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 2rem;">Lifestyle Habits</h4>
+        <div class="form-group">
+            <label>Smoking History (Years)</label>
+            <input type="number" name="smoking_years" min="0" value="0" required>
+            <small style="color: #666;">Enter 0 if non-smoker.</small>
+        </div>
+        <div class="form-group">
+            <label>Alcohol Consumption</label>
+            <select name="alcohol_freq" required>
+                <option value="Never">Never</option>
+                <option value="Occasional">Occasional</option>
+                <option value="Frequent">Frequent</option>
+                <option value="Daily">Daily</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Physical Activity</label>
+            <select name="activity" required>
+                <option value="Sedentary">Sedentary (Little to no exercise)</option>
+                <option value="Moderate">Moderate (1-3 times/week)</option>
+                <option value="Active">Active (4+ times/week)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Diet Type</label>
+            <select name="diet" required>
+                <option value="Healthy">Healthy (Balanced, Vegetables, Fruits)</option>
+                <option value="Mixed">Mixed</option>
+                <option value="Unhealthy">Unhealthy (Processed, High Fat)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Average Sleep (Hours/Night)</label>
+            <input type="number" name="sleep" min="0" max="24" value="7" required>
+        </div>
+        <div class="form-group">
+            <label>Stress Level</label>
+            <select name="stress" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+
+        <!-- Exposure -->
+        <h4 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 2rem;">Environmental Exposure</h4>
+        <div class="form-group">
+            <label>Pollution Exposure</label>
+            <select name="pollution" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Occupational Chemical Exposure</label>
+            <select name="chemical" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+            </select>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.1rem;">Analyze Risks</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

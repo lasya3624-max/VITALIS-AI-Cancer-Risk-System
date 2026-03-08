@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - VITALIS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            /* Prevent scrolling for split screen */
+        }
+
+        .split-screen {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .left-pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--white);
+            padding: 2rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .right-pane {
+            flex: 1.5;
+            background: linear-gradient(rgba(0, 128, 128, 0.1), rgba(0, 128, 128, 0.3)),
+            url("{{ url_for('static', filename='img/login_hero.png') }}");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 3rem;
+            color: var(--white);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .right-pane h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .right-pane p {
+            font-size: 1.2rem;
+            margin-top: 0;
+            max-width: 80%;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-control {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-control input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-control input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-login:hover {
+            background-color: var(--dark);
+        }
+
+        .error-msg {
+            color: #dc3545;
+            background-color: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .split-screen {
+                flex-direction: column;
+            }
+
+            .right-pane {
+                display: none;
+            }
+
+            /* Hide hero on small screens or move to top */
+            .left-pane {
+                flex: 1;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="split-screen">
+        <!-- Left: Login Form -->
+        <div class="left-pane">
+            <div class="login-form">
+                <div class="login-brand"><i class="fas fa-heartbeat"></i> VITALIS</div>
+
+                <h3 style="text-align: center; margin-bottom: 2rem;">Welcome Back</h3>
+
+                {% if error %}
+                <div class="error-msg" style="display: block;">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <form action="/login" method="POST">
+                    <div class="form-control">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-control">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login</button>
+                </form>
+
+                <div style="margin-top: 1rem; text-align: center;">
+                    <p style="font-size: 0.9rem; color: #777;">Don't have an account? <a href="/register"
+                            style="color: var(--primary); font-weight: bold; text-decoration: none;">Register here</a>
+                    </p>
+                    <p style="font-size: 0.8rem; color: #999;">Demo: admin / password</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Hero Image & Info -->
+        <div class="right-pane">
+            <h2>Your Health, Your Future.</h2>
+            <p>
+                VITALIS helps you understand long-term cancer risk by analyzing lifestyle habits,
+                environmental exposure, and persistent symptoms—empowering you to take preventive action early.
+            </p>
+        </div>
+    </div>
+
+</body>
+
+</html>

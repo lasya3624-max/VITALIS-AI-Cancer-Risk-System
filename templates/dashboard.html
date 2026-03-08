@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    {% if result %}
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h1 style="color: var(--primary);">Your Wellness Analysis</h1>
+        <p>Based on the data provided on {{ result.date.strftime('%Y-%m-%d') }}</p>
+    </div>
+
+    <!-- Risk Alert Section -->
+    {% set risk_class = 'risk-low' %}
+    {% if result.prediction.risk_level == 'High' %}
+    {% set risk_class = 'risk-high' %}
+    {% elif result.prediction.risk_level == 'Medium' %}
+    {% set risk_class = 'risk-medium' %}
+    {% endif %}
+
+    <div class="risk-alert {{ risk_class }}">
+        <h2>Risk Category: {{ result.prediction.risk_level }}</h2>
+
+        {% if result.prediction.cancer_type != 'No High Risk' %}
+        <p><strong>Primary Concern:</strong> {{ result.prediction.cancer_type }}</p>
+        {% else %}
+        <p>No immediate high-risk patterns detected.</p>
+        {% endif %}
+
+        <p><strong>Estimated Probability:</strong> {{ prob }}%</p>
+    </div>
+
+    <!-- Detailed Breakdown -->
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3>Vulnerability Source</h3>
+            {% if result.prediction.cancer_type == 'Lung Cancer' %}
+            <p>Linked to smoking history and/or environmental pollution.</p>
+            {% elif result.prediction.cancer_type == 'Oral Cancer' %}
+            <p>Linked to tobacco and alcohol consumption patterns.</p>
+            {% elif result.prediction.cancer_type == 'Liver Cancer' %}
+            <p>Linked to alcohol consumption and diet.</p>
+            {% else %}
+            <p>General lifestyle factors analyzed.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Recommendations</h3>
+            <ul>
+                {% if result.input.smoking_years|int > 0 %}
+                <li>Consider smoking cessation programs.</li>
+                {% endif %}
+                {% if result.input.diet == 'Unhealthy' %}
+                <li>Increase intake of vegetables and reduce processed foods.</li>
+                {% endif %}
+                {% if result.input.activity == 'Sedentary' %}
+                <li>Aim for at least 30 minutes of walking daily.</li>
+                {% endif %}
+                <li>Regular annual health checkups suggested.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem; text-align: center;">
+        <a href="/assess" class="btn-primary">Retake Assessment</a>
+    </div>
+
+    {% else %}
+    <!-- Fallback if accessed directly without data -->
+    <div style="text-align: center; padding: 4rem;">
+        <h2>No Assessment Data Found</h2>
+        <p>Please complete the questionnaire first.</p>
+        <a href="/assess" class="btn-primary">Go to Questionnaire</a>
+    </div>
+    {% endif %}
+
+    <!-- Mandatory Disclaimer -->
+    <div class="disclaimer">
+        <strong>⚠️ IMPORTANT:</strong> This system provides preventive risk awareness ONLY and does NOT diagnose cancer.
+        The results are based on statistical probabilities from lifestyle data.
+        For any medical concerns, symptoms, or screening, please consult a qualified doctor immediately.
+    </div>
+
+</div>
+{% endblock %}
